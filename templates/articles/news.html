@@ -1,0 +1,19 @@
+{% extends "articles/base.html" %}
+{% load static %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+    {% for article in object_list %}
+        <article class="article">
+            <h4>{{ article.title }}</h4>
+            <p>{{ article.text }}</p>
+
+            {% for scope in article.scopes.all %}
+                <span class="badge {% if scope.is_main %}badge-primary{% else %}badge-secondary{% endif %}">
+                    {{ scope.tag.name }}
+                </span>
+            {% endfor %}
+        </article>
+    {% endfor %}
+{% endblock %}

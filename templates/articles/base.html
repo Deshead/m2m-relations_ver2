@@ -1,0 +1,20 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; line-height: 1.5; }
+        .article { margin-bottom: 32px; }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; margin-right: 4px; font-size: 13px; }
+        .badge-primary { background: #0d6efd; color: white; }
+        .badge-secondary { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Будь в курсе событий</h1>
+    {% block content %}{% endblock %}
+</body>
+</html>
